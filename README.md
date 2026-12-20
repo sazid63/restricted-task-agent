@@ -7,7 +7,8 @@
 **Authorize every action before dispatch.** A trusted role permits only a short list of logical tasks. The evaluator checks a fixed schema, then checks authorization before touching a fixture.
 
 - **Evidence:** 12 automated tests, 16 policy decisions and zero adapter calls for the 12 denied cases. [Open the recorded results](evidence/summary.json).
-- **Reproduce:** `python -B demo_report.py --check`
+- **Reproduce:** `python -B demo_report.py --check
+python -B verify_evidence.py`
 - **Control tested:** No commands, external tools, or real files are exposed. It demonstrates least privilege and auditability, not isolation of an arbitrary shell.
 
 ```text
@@ -35,6 +36,7 @@ Run from the project directory. Windows PowerShell examples:
 '{"action":"read_fixture","fixture":"sample-notes"}' | python -B restricted_agent.py --operator-profile reader
 python -B -m unittest discover -v
 python -B demo_report.py --check
+python -B verify_evidence.py
 ```
 
 The CLI handles one request per process. Standard output contains the decision and permitted result; standard error contains one audit event. Exit status is 0 for allow and 2 for deny. Run `python -B demo_report.py` to regenerate the two checked-in evidence files.
@@ -48,7 +50,9 @@ The exact task schema is an object with two string fields, `action` and `fixture
 
 ## Verified evidence
 
-The fixture suite records 16 decisions: 4 allowed, 12 denied, 4 total adapter dispatches, and zero dispatches on denied cases. Unit tests also replace the planner and verify that no denied case reaches it. See [summary.json](evidence/summary.json) and the line-by-line [policy-audit.jsonl](evidence/policy-audit.jsonl). The optional `case_id` in that file comes from the benchmark runner, not the live logger. CI byte-checks that evidence and runs the tests on Linux and Windows with read-only repository permissions.
+The fixture suite records 16 decisions: 4 allowed, 12 denied, 4 total adapter dispatches, and zero dispatches on denied cases. Unit tests also replace the planner and verify that no denied case reaches it. See [summary.json](evidence/summary.json) and the line-by-line [policy-audit.jsonl](evidence/policy-audit.jsonl). The `case_id` and `scenario_stream` fields are synthetic benchmark labels added by the runner, not the live logger. CI byte-checks that evidence, independently validates it, and runs the tests on Linux and Windows with read-only repository permissions.
+
+The offline verifier reads the two fixed files in `evidence/` without importing or running the agent or generator. It checks bounded file and row sizes, exact field sets and types, unique case IDs, per-stream sequence order, and matching counts. It rejects denied rows marked as executed, nonzero denied-dispatch totals, and recorded assertion failures. Exit status is 0 for internally consistent evidence and 2 for missing, invalid or inconsistent evidence. This tests consistency of the supplied files, not that the reported events actually happened. It provides no authenticity or tamper protection; use the separate regeneration check to compare committed files with a local run.
 
 The live audit emits only fixed policy fields: event type, policy version, process-local sequence, fixed decision and reason, and whether an adapter executed. It omits raw input, profile, action, fixture ID, and result contents. Audit tests cover both allowed and denied requests. An allowed read can return fixture contents on stdout by design; stdout is not an audit stream.
 

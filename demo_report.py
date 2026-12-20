@@ -57,7 +57,7 @@ def generate():
         reasons[audit["reason"]] += 1
         if expected_invoked == 0:
             denied_dispatches += invoked
-        evidence.append({"case_id": case_id, **audit})
+        evidence.append({"case_id": case_id, "scenario_stream": profile.value, **audit})
     summary = {
         "dataset": "16 synthetic policy cases; deterministic, no live model",
         "case_count": len(CASES),

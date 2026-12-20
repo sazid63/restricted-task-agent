@@ -20,3 +20,4 @@ jobs:
           python-version: '3.11'
       - run: python -B -m unittest discover -v
       - run: python -B demo_report.py --check
+      - run: python -B verify_evidence.py
