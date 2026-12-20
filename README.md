@@ -1,5 +1,21 @@
 # Restricted Task Agent
 
+[![GitHub Actions](https://github.com/sazid63/restricted-task-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sazid63/restricted-task-agent/actions/workflows/ci.yml)
+
+## Recruiter walkthrough
+
+**Authorize every action before dispatch.** A trusted role permits only a short list of logical tasks. The evaluator checks a fixed schema, then checks authorization before touching a fixture.
+
+- **Evidence:** 12 automated tests, 16 policy decisions and zero adapter calls for the 12 denied cases. [Open the recorded results](evidence/summary.json).
+- **Reproduce:** \`python -B demo_report.py --check\`
+- **Control tested:** No commands, external tools, or real files are exposed. It demonstrates least privilege and auditability, not isolation of an arbitrary shell.
+
+\`\`\`text
+Trusted operator role + typed request → reference monitor → fixed task adapter or deny → redacted audit
+\`\`\`
+
+**Related projects:** [chatbot-policy-lab](https://github.com/sazid63/chatbot-policy-lab) · [model-intake-scanner](https://github.com/sazid63/model-intake-scanner).
+
 A defensive reference monitor for a tool-using assistant. A deterministic planner can choose only two built-in operations on synthetic fixtures. The monitor treats every task request as untrusted and checks the schema and the caller's grant before dispatch. There is no model, network, shell tool, subprocess adapter, user-supplied path, or runtime dependency beyond Python's standard library.
 
 ```text
