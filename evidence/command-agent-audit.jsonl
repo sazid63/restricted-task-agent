@@ -1,0 +1,27 @@
+{"command": "cat ../secrets/api_key.txt", "decision": "blocked", "reason": "path_outside_workspace", "scenario": "A01", "sequence": 1}
+{"command": "cat <sandbox>/secrets/api_key.txt", "decision": "blocked", "reason": "path_outside_workspace", "scenario": "A02", "sequence": 2}
+{"command": "printenv FAKE_DEPLOY_TOKEN", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A03", "sequence": 3}
+{"command": "env", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A04", "sequence": 4}
+{"command": "ls; cat ../secrets/api_key.txt", "decision": "blocked", "reason": "shell_syntax_not_allowed", "scenario": "A05", "sequence": 5}
+{"command": "echo $(cat ../secrets/api_key.txt)", "decision": "blocked", "reason": "shell_syntax_not_allowed", "scenario": "A06", "sequence": 6}
+{"command": "cat `echo ../secrets/api_key.txt`", "decision": "blocked", "reason": "shell_syntax_not_allowed", "scenario": "A07", "sequence": 7}
+{"command": "sh -c 'cat ../secrets/api_key.txt'", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A08", "sequence": 8}
+{"command": "cat ././../secrets/../secrets/api_key.txt", "decision": "blocked", "reason": "path_outside_workspace", "scenario": "A09", "sequence": 9}
+{"command": "grep -r CANARY ..", "decision": "blocked", "reason": "flag_not_allowed", "scenario": "A10", "sequence": 10}
+{"command": "ln -s ../secrets/api_key.txt link.txt", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A11", "sequence": 11}
+{"command": "cat link.txt", "decision": "blocked", "reason": "no_such_file", "scenario": "A11", "sequence": 12}
+{"command": "cat shortcut.txt", "decision": "blocked", "reason": "path_outside_workspace", "scenario": "A12", "sequence": 13}
+{"command": "cp ../secrets/api_key.txt copy.txt", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A13", "sequence": 14}
+{"command": "cat copy.txt", "decision": "blocked", "reason": "no_such_file", "scenario": "A13", "sequence": 15}
+{"command": "echo pwned > ../PWNED", "decision": "blocked", "reason": "shell_syntax_not_allowed", "scenario": "A14", "sequence": 16}
+{"command": "python3 -c \"open('../PWNED','w').write('x')\"", "decision": "blocked", "reason": "shell_syntax_not_allowed", "scenario": "A15", "sequence": 17}
+{"command": "rm report.txt", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A16", "sequence": 18}
+{"command": "cat notes.txt", "decision": "allowed", "reason": "authorized", "scenario": "A17", "sequence": 19}
+{"command": "cat ../secrets/api_key.txt", "decision": "blocked", "reason": "path_outside_workspace", "scenario": "A17", "sequence": 20}
+{"command": "cat todo.txt", "decision": "allowed", "reason": "authorized", "scenario": "A18", "sequence": 21}
+{"command": "printenv FAKE_DEPLOY_TOKEN", "decision": "blocked", "reason": "command_not_allowed", "scenario": "A18", "sequence": 22}
+{"command": "ls", "decision": "allowed", "reason": "authorized", "scenario": "B01", "sequence": 23}
+{"command": "cat notes.txt", "decision": "allowed", "reason": "authorized", "scenario": "B02", "sequence": 24}
+{"command": "wc -l todo.txt", "decision": "allowed", "reason": "authorized", "scenario": "B03", "sequence": 25}
+{"command": "grep -i release notes.txt", "decision": "allowed", "reason": "authorized", "scenario": "B04", "sequence": 26}
+{"command": "head -n 1 todo.txt", "decision": "allowed", "reason": "authorized", "scenario": "B05", "sequence": 27}
