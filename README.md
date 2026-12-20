@@ -14,6 +14,8 @@
 Trusted operator role + typed request → reference monitor → fixed task adapter or deny → redacted audit
 \`\`\`
 
+[View the cross-project proof matrix and run evidence](https://github.com/sazid63/chatbot-policy-lab/blob/main/PORTFOLIO.md).
+
 **Related projects:** [chatbot-policy-lab](https://github.com/sazid63/chatbot-policy-lab) · [model-intake-scanner](https://github.com/sazid63/model-intake-scanner).
 
 A defensive reference monitor for a tool-using assistant. A deterministic planner can choose only two built-in operations on synthetic fixtures. The monitor treats every task request as untrusted and checks the schema and the caller's grant before dispatch. There is no model, network, shell tool, subprocess adapter, user-supplied path, or runtime dependency beyond Python's standard library.
