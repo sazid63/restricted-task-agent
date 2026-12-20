@@ -7,12 +7,12 @@
 **Authorize every action before dispatch.** A trusted role permits only a short list of logical tasks. The evaluator checks a fixed schema, then checks authorization before touching a fixture.
 
 - **Evidence:** 12 automated tests, 16 policy decisions and zero adapter calls for the 12 denied cases. [Open the recorded results](evidence/summary.json).
-- **Reproduce:** \`python -B demo_report.py --check\`
+- **Reproduce:** `python -B demo_report.py --check`
 - **Control tested:** No commands, external tools, or real files are exposed. It demonstrates least privilege and auditability, not isolation of an arbitrary shell.
 
-\`\`\`text
+```text
 Trusted operator role + typed request → reference monitor → fixed task adapter or deny → redacted audit
-\`\`\`
+```
 
 [View the cross-project proof matrix and run evidence](https://github.com/sazid63/chatbot-policy-lab/blob/main/PORTFOLIO.md).
 
