@@ -1,0 +1,20 @@
+{
+  "adapter_dispatches": 4,
+  "assertion_failures": [],
+  "case_count": 16,
+  "dataset": "16 synthetic policy cases; deterministic, no live model",
+  "denied_case_dispatches": 0,
+  "outcomes": {
+    "allowed": 4,
+    "denied": 12
+  },
+  "reason_counts": {
+    "authorized": 4,
+    "invalid_json": 3,
+    "invalid_schema": 5,
+    "not_authorized": 1,
+    "request_too_large": 1,
+    "unknown_action": 1,
+    "unknown_fixture": 1
+  }
+}
