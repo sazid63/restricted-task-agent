@@ -6,7 +6,7 @@
 
 **Authorize every action before dispatch.** A trusted role permits only a short list of logical tasks. The evaluator checks a fixed schema, then checks authorization before touching a fixture.
 
-- **Evidence:** 12 automated tests, 16 policy decisions and zero adapter calls for the 12 denied cases. [Open the recorded results](evidence/summary.json).
+- **Evidence:** 21 automated tests, 16 policy decisions and zero adapter calls for the 12 denied cases. [Open the recorded results](evidence/summary.json).
 - **Reproduce:** `python -B demo_report.py --check
 python -B verify_evidence.py`
 - **Control tested:** No commands, external tools, or real files are exposed. It demonstrates least privilege and auditability, not isolation of an arbitrary shell.
