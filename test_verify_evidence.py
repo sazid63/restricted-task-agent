@@ -1,10 +1,14 @@
 import copy
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
+import verify_evidence
 from verify_evidence import AUDIT_LIMIT, ROW_LIMIT, SUMMARY_LIMIT, EvidenceError, verify
 
 ROOT = Path(__file__).resolve().parent
@@ -93,11 +97,41 @@ class EvidenceTests(unittest.TestCase):
                 with self.assertRaisesRegex(EvidenceError, f"^{reason}$"):
                     verify(raw, summary)
 
+    def test_exact_row_and_summary_limits_are_accepted(self):
+        rows = [json.dumps(row).encode() for row in self.rows]
+        rows[0] += b" " * (ROW_LIMIT - len(rows[0]))
+        audit = b"\n".join(rows) + b"\n"
+        summary = json.dumps(self.report).encode()
+        summary += b" " * (SUMMARY_LIMIT - len(summary))
+        self.assertLessEqual(len(audit), AUDIT_LIMIT)
+        self.assertEqual(verify(audit, summary)["cases"], 16)
+
     def test_duplicate_json_key_rejected(self):
         doubled = self.summary.replace(b'"case_count": 16,',
                                        b'"case_count": 16, "case_count": 16,')
         with self.assertRaisesRegex(EvidenceError, "^duplicate_key$"):
             verify(self.audit, doubled)
+
+    def test_empty_and_malformed_evidence_are_rejected(self):
+        with self.assertRaisesRegex(EvidenceError, "^audit_row_count_or_terminator$"):
+            verify(b"", self.summary)
+
+        rows = [json.loads(line) for line in self.audit.splitlines()]
+        lines = [json.dumps(row).encode() for row in rows]
+        for malformed in (b"{", b"\xff"):
+            lines[0] = malformed
+            with self.subTest(malformed=malformed), \
+                 self.assertRaisesRegex(EvidenceError, "^invalid_json$"):
+                verify(b"\n".join(lines) + b"\n", self.summary)
+
+    def test_permission_failure_is_redacted_and_fails_closed(self):
+        stderr = io.StringIO()
+        with patch.object(sys, "argv", ["verify_evidence.py"]), \
+             patch("verify_evidence.bounded_read", side_effect=PermissionError("synthetic path")), \
+             contextlib.redirect_stderr(stderr):
+            self.assertEqual(verify_evidence.main(), 2)
+        self.assertEqual(stderr.getvalue(), "Evidence rejected: unreadable_evidence\n")
+        self.assertNotIn("synthetic path", stderr.getvalue())
 
 
 if __name__ == "__main__":

@@ -80,6 +80,20 @@ class PolicyTests(unittest.TestCase):
         response, _ = agent.handle(b'{"action":NaN,"fixture":"sample-notes"}')
         self.assertEqual(response["reason"], "invalid_json")
 
+    def test_empty_malformed_duplicate_and_deep_json_fail_without_dispatch(self):
+        malformed = (
+            b"", b"  ", b"\xff",
+            b'{"action":"count_items","fixture":"sample-notes","fixture":"sample-notes"}',
+            b"[" * 1100 + b"]" * 1100,
+        )
+        for raw in malformed:
+            with self.subTest(size=len(raw)):
+                agent = ReferenceMonitor(Profile.READER)
+                response, audit = agent.handle(raw)
+                self.assertEqual(response["reason"], "invalid_json")
+                self.assertFalse(audit["executed"])
+                self.assertEqual(agent.dispatches, 0)
+
     def test_unexpected_field_is_never_ignored(self):
         agent = ReferenceMonitor(Profile.READER)
         response, _ = agent.handle(demo_report.req("count_items", extra="not supported"))
